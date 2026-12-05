@@ -3,28 +3,19 @@ import {
   Award,
   CheckCircle2,
   Code2,
-  Database,
   ExternalLink,
   FolderGit2,
-  Globe,
   GraduationCap,
   Mail,
   Phone,
   Rocket,
-  Smartphone,
   Users,
 } from "lucide-react";
 import { HeroSection } from "@/components/HeroSection";
+import { InteractiveHardSkills } from "@/components/InteractiveHardSkills";
 import { Navbar } from "@/components/Navbar";
 import { SectionCard } from "@/components/SectionCard";
 import { profile } from "@/data/profile";
-
-function getSkillGroupIcon(category: string): ReactNode {
-  if (category.includes("Database")) return <Database className="h-4 w-4" />;
-  if (category.includes("เว็บไซต์")) return <Globe className="h-4 w-4" />;
-  if (category.includes("Mobile")) return <Smartphone className="h-4 w-4" />;
-  return <Code2 className="h-4 w-4" />;
-}
 
 function GitHubIcon() {
   return (
@@ -139,37 +130,7 @@ export default function HomePage() {
           icon={<Code2 className="h-5 w-5" />}
         >
           <div className="space-y-8">
-            <div>
-              <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-400">
-                <Code2 className="h-4 w-4" />
-                ทักษะเชิงเทคนิค (Hard Skills)
-              </h3>
-              <div className="grid gap-4 sm:grid-cols-2">
-                {profile.hardSkillGroups.map((group) => (
-                  <div
-                    key={group.category}
-                    className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4"
-                  >
-                    <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-100">
-                      <span className="text-emerald-400">
-                        {getSkillGroupIcon(group.category)}
-                      </span>
-                      <span>{group.category}</span>
-                    </p>
-                    <div className="flex flex-wrap gap-2">
-                      {group.items.map((skill) => (
-                        <span
-                          key={skill}
-                          className="rounded-lg bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/30 sm:text-sm"
-                        >
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
+            <InteractiveHardSkills groups={profile.hardSkillGroups} />
 
             <div>
               <h3 className="mb-3 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-400">

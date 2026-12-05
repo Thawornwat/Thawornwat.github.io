@@ -120,7 +120,7 @@ export const profile: ProfileData = {
   contact: {
     email: "67040249126@udru.ac.th",
     phone: "0929897843",
-    githubUrl: "https://github.com/MB260ZX",
+    githubUrl: "https://github.com/Thawornwat",
     githubLabel: "Thawornwat",
     instagramUrl: "https://www.instagram.com/antoinenue/",
     instagramHandle: "@antoinenue",
