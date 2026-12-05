@@ -1,0 +1,11 @@
+{
+  "commands": [
+    {
+      "name": "Run app",
+      "command": "npm run dev",
+      "id": "new_command",
+      "icon": "play",
+      "color": "terminal.ansiBlue"
+    }
+  ]
+}
