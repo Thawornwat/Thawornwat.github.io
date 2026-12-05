@@ -6,9 +6,14 @@ export interface ProjectItem {
   url?: string;
 }
 
+export interface HardSkillGroup {
+  category: string;
+  items: string[];
+}
+
 export interface SoftSkillItem {
   name: string;
-  detail: string;
+  detail?: string;
 }
 
 export interface ActivityItem {
@@ -25,7 +30,7 @@ export interface ProfileData {
   year: string;
   interests: string[];
   goals: string[];
-  hardSkills: string[];
+  hardSkillGroups: HardSkillGroup[];
   softSkills: SoftSkillItem[];
   projects: ProjectItem[];
   education: {
@@ -40,7 +45,11 @@ export interface ProfileData {
     email: string;
     phone: string;
     githubUrl: string;
-    githubHandle: string;
+    githubLabel: string;
+    instagramUrl: string;
+    instagramHandle: string;
+    facebookUrl: string;
+    facebookLabel: string;
   };
   copyrightYear: string;
 }
@@ -48,37 +57,50 @@ export interface ProfileData {
 export const profile: ProfileData = {
   name: "ถาวรวัฒน์ ปักษี",
   studentId: "67040249126",
-  headline: "นักศึกษาวิทยาการคอมพิวเตอร์ | มุ่งมั่นพัฒนาทักษะด้านอัลกอริทึมและซอฟต์แวร์",
-  avatarSrc: "/images/profile.png",
-  year: "นักศึกษาชั้นปีที่ 2",
-  interests: ["Algorithms", "Software Development", "Data Science", "UI/UX Design"],
+  headline: "นักศึกษาวิทยาการคอมพิวเตอร์ | Software, Web & Mobile Development",
+  avatarSrc: "/images/profile.jpg",
+  year: "นักศึกษาชั้นปีที่ 3",
+  interests: ["Web Development", "Mobile App (Android)", "Database & Dashboard", "Algorithms"],
   goals: [
-    "มุ่งเน้นการเรียนรู้และฝึกฝนการออกแบบและเขียนอัลกอริทึมอย่างเป็นระบบ",
-    "พัฒนาทักษะการสร้างเว็บแอปพลิเคชันด้วยเทคโนโลยีสมัยใหม่ เช่น React และ Next.js",
+    "มีความสามารถในการเรียนรู้เทคโนโลยีใหม่ และปรับตัวเข้ากับการเปลี่ยนแปลงของเทคโนโลยีได้ดี",
+    "มีทักษะการวิเคราะห์และแก้ไขปัญหาทางเทคนิคได้อย่างรวดเร็วและเป็นระบบ",
   ],
-  hardSkills: ["Python", "HTML", "CSS", "React", "Next.js", "Visual Studio Code"],
-  softSkills: [
+  hardSkillGroups: [
     {
-      name: "การสื่อสาร",
-      detail: "สามารถอธิบายและนำเสนอข้อมูลทางเทคนิคที่ซับซ้อนให้เข้าใจได้ง่าย",
+      category: "การเขียนภาษาคอมพิวเตอร์",
+      items: ["Python", "TypeScript", "C++", "PHP", "C"],
     },
     {
-      name: "การทำงานเป็นทีม",
-      detail: "มีส่วนร่วมในการระดมความคิด แก้ปัญหา และสร้างบรรยากาศการทำงานร่วมกันที่ดี",
+      category: "Database & Dashboard",
+      items: ["SQL", "การจัดการ Database", "การจัดการ Dashboard"],
+    },
+    {
+      category: "การเขียนเว็บไซต์ & Framework",
+      items: ["HTML", "CSS", "JavaScript", "Angular", "React", "Next.js"],
+    },
+    {
+      category: "Mobile Application",
+      items: ["Android Studio"],
+    },
+  ],
+  softSkills: [
+    {
+      name: "การบริหารเวลาและการประเมินงาน",
+    },
+    {
+      name: "ความยืดหยุ่นและการเรียนรู้อย่างต่อเนื่อง",
+    },
+    {
+      name: "ความเห็นอกเห็นใจผู้อื่น",
     },
   ],
   projects: [
     {
-      title: "[ชื่อโปรเจกต์/ผลงานชิ้นที่ 1]",
-      role: "[ระบุบทบาทของคุณในโปรเจกต์]",
-      description: "[คำอธิบายสั้นๆ ว่าโปรเจกต์นี้เกี่ยวกับอะไร และใช้ทักษะหรือเครื่องมือใดบ้าง]",
-      tags: ["HTML", "CSS", "Python"],
-    },
-    {
-      title: "[ชื่อโปรเจกต์/ผลงานชิ้นที่ 2]",
-      role: "[ระบุบทบาทของคุณในโปรเจกต์]",
-      description: "[เพิ่มรายละเอียดผลงานชิ้นที่ 2 ของคุณใน src/data/profile.ts]",
-      tags: ["React", "Next.js"],
+      title: "เว็บไซต์ซื้อขาย PC Handheld",
+      role: "ผู้พัฒนาเว็บแอปพลิเคชันและฐานข้อมูล",
+      description:
+        "แพลตฟอร์มเว็บสำหรับการซื้อขายเครื่อง PC Handheld พัฒนาส่วนหน้าด้วย TypeScript, Angular, React, Next.js และ CSS พร้อมระบบจัดเก็บและจัดการข้อมูลด้วย SQL",
+      tags: ["TypeScript", "Angular", "React", "Next.js", "CSS", "SQL"],
     },
   ],
   education: {
@@ -86,7 +108,7 @@ export const profile: ProfileData = {
     institution: "มหาวิทยาลัยราชภัฏอุดรธานี",
     faculty: "คณะวิทยาศาสตร์",
     major: "สาขาวิชาวิทยาการคอมพิวเตอร์",
-    gpa: "[ระบุเกรดเฉลี่ยใน src/data/profile.ts]",
+    gpa: "3.02",
   },
   activities: [
     {
@@ -99,7 +121,11 @@ export const profile: ProfileData = {
     email: "67040249126@udru.ac.th",
     phone: "0929897843",
     githubUrl: "https://github.com/MB260ZX",
-    githubHandle: "MB260ZX",
+    githubLabel: "Thawornwat",
+    instagramUrl: "https://www.instagram.com/antoinenue/",
+    instagramHandle: "@antoinenue",
+    facebookUrl: "https://www.facebook.com/thawornwat.paksee/",
+    facebookLabel: "Thawornwat Paksee",
   },
   copyrightYear: "2567–2569",
 };
