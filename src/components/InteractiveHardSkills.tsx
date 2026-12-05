@@ -2,7 +2,9 @@
 
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { Code2, Database, Globe, Smartphone, Sparkles } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
 import type { HardSkillGroup } from "@/data/profile";
 import { getSkillVisual } from "@/components/SkillLogo";
 
@@ -26,7 +28,7 @@ interface FloatingSkillParticle {
 
 function getSkillGroupIcon(category: string): ReactNode {
   if (category.includes("Database")) return <Database className="h-4 w-4" />;
-  if (category.includes("เว็บไซต์")) return <Globe className="h-4 w-4" />;
+  if (category.includes("เว็บไซต์") || category.includes("Web")) return <Globe className="h-4 w-4" />;
   if (category.includes("Mobile")) return <Smartphone className="h-4 w-4" />;
   return <Code2 className="h-4 w-4" />;
 }
@@ -36,6 +38,7 @@ interface InteractiveHardSkillsProps {
 }
 
 export function InteractiveHardSkills({ groups }: InteractiveHardSkillsProps) {
+  const { t } = useLanguage();
   const [particles, setParticles] = useState<FloatingSkillParticle[]>([]);
   const nextIdRef = useRef(1);
   const timersRef = useRef<number[]>([]);
@@ -93,11 +96,11 @@ export function InteractiveHardSkills({ groups }: InteractiveHardSkillsProps) {
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-400">
             <Code2 className="h-4 w-4" />
-            ทักษะเชิงเทคนิค (Hard Skills)
+            {t.sections.hardSkillsTitle}
           </h3>
           <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/25">
             <Sparkles className="h-3 w-3" />
-            คลิกที่ทักษะเพื่อดูไอคอนลอย
+            {t.sections.hardSkillsHint}
           </span>
         </div>
 
@@ -134,45 +137,50 @@ export function InteractiveHardSkills({ groups }: InteractiveHardSkillsProps) {
         </div>
       </div>
 
-      <div
-        className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
-        aria-hidden="true"
-      >
-        {particles.map((particle) => {
-          const visual = getSkillVisual(particle.skill);
-          const style = {
-            left: `${particle.x}px`,
-            top: `${particle.y}px`,
-            "--dx1": `${particle.dx1}px`,
-            "--dy1": `${particle.dy1}px`,
-            "--dx2": `${particle.dx2}px`,
-            "--dy2": `${particle.dy2}px`,
-            "--dx3": `${particle.dx3}px`,
-            "--dy3": `${particle.dy3}px`,
-            "--rot1": `${particle.rot1}deg`,
-            "--rot2": `${particle.rot2}deg`,
-            "--rot3": `${particle.rot3}deg`,
-            "--float-duration": `${particle.duration}ms`,
-          } as CSSProperties;
+      {particles.length > 0 &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div
+            className="pointer-events-none fixed inset-0 z-50 overflow-hidden"
+            aria-hidden="true"
+          >
+            {particles.map((particle) => {
+              const visual = getSkillVisual(particle.skill);
+              const style = {
+                left: `${particle.x}px`,
+                top: `${particle.y}px`,
+                "--dx1": `${particle.dx1}px`,
+                "--dy1": `${particle.dy1}px`,
+                "--dx2": `${particle.dx2}px`,
+                "--dy2": `${particle.dy2}px`,
+                "--dx3": `${particle.dx3}px`,
+                "--dy3": `${particle.dy3}px`,
+                "--rot1": `${particle.rot1}deg`,
+                "--rot2": `${particle.rot2}deg`,
+                "--rot3": `${particle.rot3}deg`,
+                "--float-duration": `${particle.duration}ms`,
+              } as CSSProperties;
 
-          return (
-            <div
-              key={particle.id}
-              style={style}
-              className={`animate-skill-float fixed flex items-center gap-2 rounded-2xl border shadow-xl backdrop-blur-md ${visual.accentClass} ${
-                particle.compact ? "px-2.5 py-2" : "px-4 py-2.5"
-              }`}
-            >
-              {visual.renderIcon(particle.compact ? "h-6 w-6" : "h-8 w-8")}
-              {!particle.compact && (
-                <span className="whitespace-nowrap text-sm font-bold tracking-wide">
-                  {particle.skill}
-                </span>
-              )}
-            </div>
-          );
-        })}
-      </div>
+              return (
+                <div
+                  key={particle.id}
+                  style={style}
+                  className={`animate-skill-float fixed flex items-center gap-2 rounded-2xl border shadow-xl backdrop-blur-md ${visual.accentClass} ${
+                    particle.compact ? "px-2.5 py-2" : "px-4 py-2.5"
+                  }`}
+                >
+                  {visual.renderIcon(particle.compact ? "h-6 w-6" : "h-8 w-8")}
+                  {!particle.compact && (
+                    <span className="whitespace-nowrap text-sm font-bold tracking-wide">
+                      {particle.skill}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

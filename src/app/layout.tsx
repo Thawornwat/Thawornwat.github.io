@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
-import { profile } from "@/data/profile";
+import { profiles } from "@/data/profile";
 
 const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
@@ -15,8 +15,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: `${profile.name} | Portfolio`,
-  description: `ประวัติส่วนตัวและผลงานของ ${profile.name} — ${profile.education.major} ${profile.education.institution}`,
+  title: `${profiles.th.name} | Portfolio`,
+  description: `ประวัติส่วนตัวและผลงานของ ${profiles.th.name} — ${profiles.th.education.major} ${profiles.th.education.institution}`,
 };
 
 export default function RootLayout({

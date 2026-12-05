@@ -195,7 +195,15 @@ const SKILL_VISUALS: Record<string, SkillVisual> = {
     accentClass: "border-emerald-400/60 bg-emerald-950/95 text-emerald-200 shadow-emerald-500/25",
     renderIcon: (size = "h-6 w-6") => <Database className={`${size} text-emerald-400`} />,
   },
+  "Database Management": {
+    accentClass: "border-emerald-400/60 bg-emerald-950/95 text-emerald-200 shadow-emerald-500/25",
+    renderIcon: (size = "h-6 w-6") => <Database className={`${size} text-emerald-400`} />,
+  },
   "การจัดการ Dashboard": {
+    accentClass: "border-teal-400/60 bg-teal-950/95 text-teal-200 shadow-teal-500/25",
+    renderIcon: (size = "h-6 w-6") => <BarChart3 className={`${size} text-teal-400`} />,
+  },
+  "Dashboard Management": {
     accentClass: "border-teal-400/60 bg-teal-950/95 text-teal-200 shadow-teal-500/25",
     renderIcon: (size = "h-6 w-6") => <BarChart3 className={`${size} text-teal-400`} />,
   },
