@@ -23,7 +23,6 @@ interface FloatingSkillParticle {
   rot2: number;
   rot3: number;
   duration: number;
-  compact: boolean;
 }
 
 function getSkillGroupIcon(category: string): ReactNode {
@@ -55,38 +54,33 @@ export function InteractiveHardSkills({ groups }: InteractiveHardSkillsProps) {
     const originX = event.clientX > 0 ? event.clientX : rect.left + rect.width / 2;
     const originY = event.clientY > 0 ? event.clientY : rect.top + rect.height / 2;
 
-    const batch: FloatingSkillParticle[] = Array.from({ length: 3 }, (_, index) => {
-      const id = nextIdRef.current++;
-      const spreadX = (index - 1) * 52 + (Math.random() * 28 - 14);
-      const driftSign = index % 2 === 0 ? 1 : -1;
-      const duration = 1650 + index * 250 + Math.round(Math.random() * 220);
+    const id = nextIdRef.current++;
+    const driftSign = id % 2 === 0 ? 1 : -1;
+    const spreadX = ((id * 17) % 44) - 22;
+    const duration = 1850;
 
-      return {
-        id,
-        skill,
-        x: originX,
-        y: originY,
-        dx1: spreadX * 0.45,
-        dy1: -42 - index * 14,
-        dx2: spreadX + driftSign * 34,
-        dy2: -108 - index * 22,
-        dx3: spreadX * 1.15 - driftSign * 26,
-        dy3: -175 - index * 28,
-        rot1: driftSign * 8,
-        rot2: -driftSign * 12,
-        rot3: driftSign * 6,
-        duration,
-        compact: index > 0,
-      };
-    });
+    const particle: FloatingSkillParticle = {
+      id,
+      skill,
+      x: originX,
+      y: originY,
+      dx1: spreadX * 0.45,
+      dy1: -44,
+      dx2: spreadX + driftSign * 36,
+      dy2: -115,
+      dx3: spreadX * 1.1 - driftSign * 28,
+      dy3: -185,
+      rot1: driftSign * 7,
+      rot2: -driftSign * 10,
+      rot3: driftSign * 5,
+      duration,
+    };
 
-    setParticles((prev) => [...prev.slice(-24), ...batch]);
+    setParticles((prev) => [...prev.slice(-14), particle]);
 
-    const maxDuration = Math.max(...batch.map((item) => item.duration)) + 80;
-    const ids = new Set(batch.map((item) => item.id));
     const timerId = window.setTimeout(() => {
-      setParticles((prev) => prev.filter((item) => !ids.has(item.id)));
-    }, maxDuration);
+      setParticles((prev) => prev.filter((item) => item.id !== id));
+    }, duration + 80);
     timersRef.current.push(timerId);
   }
 
@@ -165,16 +159,12 @@ export function InteractiveHardSkills({ groups }: InteractiveHardSkillsProps) {
                 <div
                   key={particle.id}
                   style={style}
-                  className={`animate-skill-float fixed flex items-center gap-2 rounded-2xl border shadow-xl backdrop-blur-md ${visual.accentClass} ${
-                    particle.compact ? "px-2.5 py-2" : "px-4 py-2.5"
-                  }`}
+                  className={`animate-skill-float fixed flex items-center gap-2 rounded-2xl border px-4 py-2.5 shadow-xl backdrop-blur-md ${visual.accentClass}`}
                 >
-                  {visual.renderIcon(particle.compact ? "h-6 w-6" : "h-8 w-8")}
-                  {!particle.compact && (
-                    <span className="whitespace-nowrap text-sm font-bold tracking-wide">
-                      {particle.skill}
-                    </span>
-                  )}
+                  {visual.renderIcon("h-8 w-8")}
+                  <span className="whitespace-nowrap text-sm font-bold tracking-wide">
+                    {particle.skill}
+                  </span>
                 </div>
               );
             })}

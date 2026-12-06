@@ -13,7 +13,6 @@ export interface ProjectItem {
     frontend: string;
     database: string;
   };
-  sqlPreview: string;
 }
 
 export interface HardSkillGroup {
@@ -112,8 +111,6 @@ export interface UIStrings {
     architecture: string;
     frontendLabel: string;
     databaseLabel: string;
-    tabOverview: string;
-    tabDatabase: string;
   };
   educationLabels: {
     institution: string;
@@ -141,25 +138,6 @@ const SHARED_CONTACT = {
   facebookUrl: "https://www.facebook.com/thawornwat.paksee/",
   facebookLabel: "Thawornwat Paksee",
 };
-
-const SHARED_SQL_PREVIEW = `CREATE TABLE handhelds (
-  id          INT PRIMARY KEY AUTO_INCREMENT,
-  model_name  VARCHAR(120) NOT NULL,
-  brand       VARCHAR(60)  NOT NULL,
-  cpu_gpu     VARCHAR(100) NOT NULL,
-  ram_storage VARCHAR(80)  NOT NULL,
-  price_thb   DECIMAL(10,2) NOT NULL,
-  stock_qty   INT DEFAULT 0
-);
-
-CREATE TABLE orders (
-  order_id    INT PRIMARY KEY AUTO_INCREMENT,
-  handheld_id INT REFERENCES handhelds(id),
-  buyer_name  VARCHAR(120) NOT NULL,
-  total_price DECIMAL(10,2) NOT NULL,
-  status      VARCHAR(30) DEFAULT 'pending',
-  created_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);`;
 
 export const profiles: Record<Locale, ProfileData> = {
   th: {
@@ -227,7 +205,6 @@ export const profiles: Record<Locale, ProfileData> = {
           frontend: "TypeScript, Angular, React, Next.js, CSS",
           database: "SQL (Relational Schema & Inventory Queries)",
         },
-        sqlPreview: SHARED_SQL_PREVIEW,
       },
     ],
     education: {
@@ -312,7 +289,6 @@ export const profiles: Record<Locale, ProfileData> = {
           frontend: "TypeScript, Angular, React, Next.js, CSS",
           database: "SQL (Relational Schema & Inventory Queries)",
         },
-        sqlPreview: SHARED_SQL_PREVIEW,
       },
     ],
     education: {
@@ -382,8 +358,6 @@ export const uiStrings: Record<Locale, UIStrings> = {
       architecture: "โครงสร้างและเทคโนโลยี",
       frontendLabel: "Frontend Stack",
       databaseLabel: "Database",
-      tabOverview: "ภาพรวม & ฟีเจอร์",
-      tabDatabase: "ตัวอย่างโครงสร้าง SQL",
     },
     educationLabels: {
       institution: "สถาบัน:",
@@ -447,8 +421,6 @@ export const uiStrings: Record<Locale, UIStrings> = {
       architecture: "Architecture & Tech Stack",
       frontendLabel: "Frontend Stack",
       databaseLabel: "Database",
-      tabOverview: "Overview & Features",
-      tabDatabase: "SQL Schema Preview",
     },
     educationLabels: {
       institution: "Institution:",

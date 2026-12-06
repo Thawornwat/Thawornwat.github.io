@@ -6,10 +6,8 @@ import { createPortal } from "react-dom";
 import Image from "next/image";
 import {
   CheckCircle2,
-  Database,
   ExternalLink,
   FolderGit2,
-  Layers,
   Sparkles,
   X,
 } from "lucide-react";
@@ -164,7 +162,6 @@ function TiltProjectCard({
 export function ProjectSection() {
   const { profile, t } = useLanguage();
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [activeTab, setActiveTab] = useState<"overview" | "sql">("overview");
 
   useEffect(() => {
     if (!selectedProject) return;
@@ -178,11 +175,6 @@ export function ProjectSection() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [selectedProject]);
-
-  function openProject(project: ProjectItem) {
-    setActiveTab("overview");
-    setSelectedProject(project);
-  }
 
   return (
     <>
@@ -206,7 +198,7 @@ export function ProjectSection() {
               roleLabel={t.project.roleLabel}
               viewDetailsLabel={t.project.viewDetails}
               visitSiteLabel={t.project.visitSite}
-              onSelect={openProject}
+              onSelect={setSelectedProject}
             />
           ))}
         </div>
@@ -259,104 +251,69 @@ export function ProjectSection() {
                 </div>
               </div>
 
-              <div className="mt-4 flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("overview")}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    activeTab === "overview"
-                      ? "bg-emerald-500 text-zinc-950"
-                      : "bg-zinc-900 text-zinc-300 ring-1 ring-zinc-800 hover:text-emerald-300"
-                  }`}
-                >
-                  <Layers className="h-3.5 w-3.5" />
-                  <span>{t.project.tabOverview}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("sql")}
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
-                    activeTab === "sql"
-                      ? "bg-emerald-500 text-zinc-950"
-                      : "bg-zinc-900 text-zinc-300 ring-1 ring-zinc-800 hover:text-emerald-300"
-                  }`}
-                >
-                  <Database className="h-3.5 w-3.5" />
-                  <span>{t.project.tabDatabase}</span>
-                </button>
+              <div className="mt-5 space-y-5">
+                {selectedProject.imageSrc && (
+                  <div className="overflow-hidden rounded-xl border border-zinc-800 bg-black">
+                    <Image
+                      src={selectedProject.imageSrc}
+                      alt={selectedProject.title}
+                      width={1200}
+                      height={620}
+                      className="h-auto w-full object-cover"
+                    />
+                  </div>
+                )}
+
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                    {t.project.overview}
+                  </h4>
+                  <p className="mt-1.5 text-sm leading-relaxed text-zinc-300">
+                    {selectedProject.description}
+                  </p>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                    {t.project.highlights}
+                  </h4>
+                  <ul className="mt-2 space-y-2">
+                    {selectedProject.highlights.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2 rounded-lg bg-zinc-900/80 px-3 py-2 text-sm text-zinc-200 ring-1 ring-zinc-800"
+                      >
+                        <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div>
+                  <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                    {t.project.architecture}
+                  </h4>
+                  <div className="mt-2 grid gap-3 sm:grid-cols-2">
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-3">
+                      <p className="text-xs font-medium text-zinc-400">
+                        {t.project.frontendLabel}
+                      </p>
+                      <p className="mt-1 text-sm font-semibold text-zinc-100">
+                        {selectedProject.architecture.frontend}
+                      </p>
+                    </div>
+                    <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-3">
+                      <p className="text-xs font-medium text-zinc-400">
+                        {t.project.databaseLabel}
+                      </p>
+                      <p className="mt-1 text-sm font-semibold text-zinc-100">
+                        {selectedProject.architecture.database}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
-
-              {activeTab === "overview" ? (
-                <div className="mt-5 space-y-5">
-                  {selectedProject.imageSrc && (
-                    <div className="overflow-hidden rounded-xl border border-zinc-800 bg-black">
-                      <Image
-                        src={selectedProject.imageSrc}
-                        alt={selectedProject.title}
-                        width={1200}
-                        height={620}
-                        className="h-auto w-full object-cover"
-                      />
-                    </div>
-                  )}
-
-                  <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                      {t.project.overview}
-                    </h4>
-                    <p className="mt-1.5 text-sm leading-relaxed text-zinc-300">
-                      {selectedProject.description}
-                    </p>
-                  </div>
-
-                  <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                      {t.project.highlights}
-                    </h4>
-                    <ul className="mt-2 space-y-2">
-                      {selectedProject.highlights.map((item) => (
-                        <li
-                          key={item}
-                          className="flex items-start gap-2 rounded-lg bg-zinc-900/80 px-3 py-2 text-sm text-zinc-200 ring-1 ring-zinc-800"
-                        >
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400" />
-                          <span>{item}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-                      {t.project.architecture}
-                    </h4>
-                    <div className="mt-2 grid gap-3 sm:grid-cols-2">
-                      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-3">
-                        <p className="text-xs font-medium text-zinc-400">
-                          {t.project.frontendLabel}
-                        </p>
-                        <p className="mt-1 text-sm font-semibold text-zinc-100">
-                          {selectedProject.architecture.frontend}
-                        </p>
-                      </div>
-                      <div className="rounded-xl border border-zinc-800 bg-zinc-900/70 p-3">
-                        <p className="text-xs font-medium text-zinc-400">
-                          {t.project.databaseLabel}
-                        </p>
-                        <p className="mt-1 text-sm font-semibold text-zinc-100">
-                          {selectedProject.architecture.database}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              ) : (
-                <div className="mt-5">
-                  <pre className="overflow-x-auto rounded-xl border border-emerald-500/25 bg-black/80 p-4 font-mono text-xs leading-relaxed text-emerald-300">
-                    {selectedProject.sqlPreview}
-                  </pre>
-                </div>
-              )}
             </div>
           </div>,
           document.body
