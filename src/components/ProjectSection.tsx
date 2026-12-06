@@ -3,6 +3,7 @@
 import type { MouseEvent } from "react";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import Image from "next/image";
 import {
   CheckCircle2,
   Database,
@@ -21,11 +22,13 @@ function TiltProjectCard({
   project,
   roleLabel,
   viewDetailsLabel,
+  visitSiteLabel,
   onSelect,
 }: {
   project: ProjectItem;
   roleLabel: string;
   viewDetailsLabel: string;
+  visitSiteLabel: string;
   onSelect: (project: ProjectItem) => void;
 }) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, gx: 50, gy: 50, active: false });
@@ -62,18 +65,60 @@ function TiltProjectCard({
       className="group flex flex-col justify-between rounded-xl border border-emerald-500/25 bg-zinc-950/80 p-5 transition-transform duration-200 ease-out hover:border-emerald-400/55 hover:shadow-xl hover:shadow-emerald-950/50"
     >
       <div>
+        {project.imageSrc && (
+          <div className="relative mb-4 overflow-hidden rounded-lg border border-zinc-800 bg-black">
+            {project.url ? (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block overflow-hidden"
+              >
+                <Image
+                  src={project.imageSrc}
+                  alt={project.title}
+                  width={1200}
+                  height={620}
+                  className="h-auto w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                />
+              </a>
+            ) : (
+              <Image
+                src={project.imageSrc}
+                alt={project.title}
+                width={1200}
+                height={620}
+                className="h-auto w-full object-cover"
+              />
+            )}
+          </div>
+        )}
+
         <div className="flex flex-wrap items-start justify-between gap-2">
           <h3 className="text-lg font-bold text-zinc-50 transition-colors group-hover:text-emerald-300">
             {project.title}
           </h3>
-          <button
-            type="button"
-            onClick={() => onSelect(project)}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-500/35 transition-colors hover:bg-emerald-500 hover:text-zinc-950"
-          >
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>{viewDetailsLabel}</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            {project.url && (
+              <a
+                href={project.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 shadow-sm shadow-emerald-500/20 transition-colors hover:bg-emerald-400"
+              >
+                <span>{visitSiteLabel}</span>
+                <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => onSelect(project)}
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 ring-1 ring-emerald-500/35 transition-colors hover:bg-emerald-500/25"
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              <span>{viewDetailsLabel}</span>
+            </button>
+          </div>
         </div>
 
         <p className="mt-1 text-xs font-semibold text-emerald-400">
@@ -107,7 +152,7 @@ function TiltProjectCard({
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-400 hover:underline"
           >
-            Demo
+            {project.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}
             <ExternalLink className="h-3.5 w-3.5" />
           </a>
         )}
@@ -160,6 +205,7 @@ export function ProjectSection() {
               project={project}
               roleLabel={t.project.roleLabel}
               viewDetailsLabel={t.project.viewDetails}
+              visitSiteLabel={t.project.visitSite}
               onSelect={openProject}
             />
           ))}
@@ -190,14 +236,27 @@ export function ProjectSection() {
                   </p>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(null)}
-                  aria-label={t.project.close}
-                  className="cursor-pointer rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-100"
-                >
-                  <X className="h-5 w-5" />
-                </button>
+                <div className="flex items-center gap-2">
+                  {selectedProject.url && (
+                    <a
+                      href={selectedProject.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-zinc-950 transition-colors hover:bg-emerald-400"
+                    >
+                      <span>{t.project.visitSite}</span>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(null)}
+                    aria-label={t.project.close}
+                    className="cursor-pointer rounded-lg p-1.5 text-zinc-400 transition-colors hover:bg-zinc-800 hover:text-zinc-100"
+                  >
+                    <X className="h-5 w-5" />
+                  </button>
+                </div>
               </div>
 
               <div className="mt-4 flex gap-2">
@@ -229,6 +288,18 @@ export function ProjectSection() {
 
               {activeTab === "overview" ? (
                 <div className="mt-5 space-y-5">
+                  {selectedProject.imageSrc && (
+                    <div className="overflow-hidden rounded-xl border border-zinc-800 bg-black">
+                      <Image
+                        src={selectedProject.imageSrc}
+                        alt={selectedProject.title}
+                        width={1200}
+                        height={620}
+                        className="h-auto w-full object-cover"
+                      />
+                    </div>
+                  )}
+
                   <div>
                     <h4 className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
                       {t.project.overview}

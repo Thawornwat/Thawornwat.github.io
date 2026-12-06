@@ -60,7 +60,7 @@ export function InteractiveTerminal() {
     if (cmd === "project") {
       const p = profile.projects[0];
       return p
-        ? `${p.title}\n${t.project.roleLabel} ${p.role}\nStack: ${p.tags.join(" · ")}`
+        ? `${p.title}\n${t.project.roleLabel} ${p.role}\nStack: ${p.tags.join(" · ")}${p.url ? `\nURL: ${p.url}` : ""}`
         : "-";
     }
     if (cmd === "gpa") {

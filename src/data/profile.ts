@@ -7,6 +7,7 @@ export interface ProjectItem {
   description: string;
   tags: string[];
   url?: string;
+  imageSrc?: string;
   highlights: string[];
   architecture: {
     frontend: string;
@@ -104,6 +105,7 @@ export interface UIStrings {
   project: {
     roleLabel: string;
     viewDetails: string;
+    visitSite: string;
     close: string;
     overview: string;
     highlights: string;
@@ -208,16 +210,18 @@ export const profiles: Record<Locale, ProfileData> = {
     projects: [
       {
         id: "pc-handheld-store",
-        title: "เว็บไซต์ซื้อขาย PC Handheld",
+        title: "CYBERDECK — เว็บไซต์ซื้อขาย PC Handheld",
         role: "ผู้พัฒนาเว็บแอปพลิเคชันและฐานข้อมูล",
         description:
-          "แพลตฟอร์มเว็บสำหรับการซื้อขายเครื่อง PC Handheld พัฒนาส่วนหน้าด้วย TypeScript, Angular, React, Next.js และ CSS พร้อมระบบจัดเก็บและจัดการข้อมูลด้วย SQL",
+          "แพลตฟอร์มเว็บ CYBERDECK สำหรับซื้อขายเครื่อง PC Handheld Gaming และอุปกรณ์เสริม พัฒนาส่วนหน้าด้วย TypeScript, Angular, React, Next.js และ CSS พร้อมระบบจัดเก็บและจัดการข้อมูลด้วย SQL",
         tags: ["TypeScript", "Angular", "React", "Next.js", "CSS", "SQL"],
+        url: "https://cyberdeck-navy.vercel.app/",
+        imageSrc: "/images/cyberdeck-preview.png",
         highlights: [
-          "แสดงรายการเครื่อง PC Handheld พร้อมข้อมูลสเปก ราคา และสถานะคลังสินค้า",
-          "รองรับการออกแบบ Component ด้วย TypeScript ร่วมกับ Angular, React และ Next.js",
+          "แสดงรายการเครื่อง PC Handheld พร้อมข้อมูลสเปก ราคา และดีลลดราคาประจำวัน",
+          "มีระบบค้นหา เลือกซื้อตามแบรนด์ และเปรียบเทียบสเปกเครื่องแบบครบครัน",
+          "พัฒนา Component ด้วย TypeScript ร่วมกับ Angular, React และ Next.js",
           "จัดโครงสร้างฐานข้อมูลสินค้าและรายการสั่งซื้ออย่างเป็นระบบด้วย SQL",
-          "ออกแบบ UI โทนมืดที่อ่านง่าย รองรับการใช้งานทั้งบน Desktop และ Mobile",
         ],
         architecture: {
           frontend: "TypeScript, Angular, React, Next.js, CSS",
@@ -291,16 +295,18 @@ export const profiles: Record<Locale, ProfileData> = {
     projects: [
       {
         id: "pc-handheld-store",
-        title: "PC Handheld Marketplace Web App",
+        title: "CYBERDECK — PC Handheld Marketplace",
         role: "Web Application & Database Developer",
         description:
-          "An e-commerce web platform for buying and selling PC Handheld devices, built with TypeScript, Angular, React, Next.js, and CSS, backed by SQL data storage.",
+          "CYBERDECK e-commerce platform for PC Handheld Gaming devices and accessories, built with TypeScript, Angular, React, Next.js, and CSS, backed by SQL data storage.",
         tags: ["TypeScript", "Angular", "React", "Next.js", "CSS", "SQL"],
+        url: "https://cyberdeck-navy.vercel.app/",
+        imageSrc: "/images/cyberdeck-preview.png",
         highlights: [
-          "Product catalog showcasing PC Handheld specs, pricing, and live stock status.",
+          "Product showcase with PC Handheld specs, pricing, and daily deals.",
+          "Brand filtering, search, and side-by-side spec comparison.",
           "Modular TypeScript UI built across Angular, React, Next.js, and CSS.",
           "Structured SQL tables managing handheld inventory and purchase orders.",
-          "Responsive dark UI tailored for both desktop and mobile shoppers.",
         ],
         architecture: {
           frontend: "TypeScript, Angular, React, Next.js, CSS",
@@ -369,6 +375,7 @@ export const uiStrings: Record<Locale, UIStrings> = {
     project: {
       roleLabel: "บทบาท:",
       viewDetails: "ดูรายละเอียดโปรเจกต์",
+      visitSite: "เปิดเว็บไซต์จริง",
       close: "ปิดหน้าต่าง",
       overview: "ภาพรวมโปรเจกต์",
       highlights: "ฟีเจอร์และความสามารถหลัก",
@@ -433,6 +440,7 @@ export const uiStrings: Record<Locale, UIStrings> = {
     project: {
       roleLabel: "Role:",
       viewDetails: "Inspect Project Details",
+      visitSite: "Visit Live Site",
       close: "Close modal",
       overview: "Project Overview",
       highlights: "Key Features",
