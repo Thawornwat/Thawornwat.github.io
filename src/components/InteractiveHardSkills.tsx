@@ -1,11 +1,11 @@
 "use client";
 
-import type { CSSProperties, MouseEvent, ReactNode } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Code2, Database, Globe, Smartphone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { HardSkillGroup } from "@/data/profile";
+import { GlassCard } from "@/components/GlassCard";
 import { getSkillVisual } from "@/components/SkillLogo";
 
 interface FloatingSkillParticle {
@@ -23,13 +23,6 @@ interface FloatingSkillParticle {
   rot2: number;
   rot3: number;
   duration: number;
-}
-
-function getSkillGroupIcon(category: string): ReactNode {
-  if (category.includes("Database")) return <Database className="h-4 w-4" />;
-  if (category.includes("เว็บไซต์") || category.includes("Web")) return <Globe className="h-4 w-4" />;
-  if (category.includes("Mobile")) return <Smartphone className="h-4 w-4" />;
-  return <Code2 className="h-4 w-4" />;
 }
 
 interface InteractiveHardSkillsProps {
@@ -51,7 +44,8 @@ export function InteractiveHardSkills({ groups }: InteractiveHardSkillsProps) {
 
   function spawnSkillBurst(skill: string, event: MouseEvent<HTMLButtonElement>) {
     const rect = event.currentTarget.getBoundingClientRect();
-    const originX = event.clientX > 0 ? event.clientX : rect.left + rect.width / 2;
+    const rawX = event.clientX > 0 ? event.clientX : rect.left + rect.width / 2;
+    const originX = Math.min(window.innerWidth - 36, Math.max(36, rawX));
     const originY = event.clientY > 0 ? event.clientY : rect.top + rect.height / 2;
 
     const id = nextIdRef.current++;
@@ -86,43 +80,46 @@ export function InteractiveHardSkills({ groups }: InteractiveHardSkillsProps) {
 
   return (
     <>
-      <div>
-        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-400">
-          <Code2 className="h-4 w-4" />
-          {t.sections.hardSkillsTitle}
-        </h3>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          {groups.map((group) => (
-            <div
-              key={group.category}
-              className="rounded-xl border border-zinc-800 bg-zinc-950/70 p-4"
-            >
-              <p className="mb-3 flex items-center gap-2 text-sm font-semibold text-zinc-100">
-                <span className="text-emerald-400">
-                  {getSkillGroupIcon(group.category)}
-                </span>
-                <span>{group.category}</span>
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {group.items.map((skill) => {
-                  const visual = getSkillVisual(skill);
-                  return (
-                    <button
-                      key={skill}
-                      type="button"
-                      onClick={(e) => spawnSkillBurst(skill, e)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-emerald-500/10 px-3 py-1.5 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/30 transition-all hover:-translate-y-0.5 hover:bg-emerald-500/20 hover:text-emerald-200 hover:shadow-md hover:shadow-emerald-500/15 active:scale-95 sm:text-sm"
-                    >
-                      {visual.renderIcon("h-4 w-4 shrink-0")}
-                      <span>{skill}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
+      <div className="space-y-4">
+        <div className="flex items-baseline justify-between border-b border-white/10 pb-3">
+          <h2 className="text-sm font-semibold tracking-wide text-zinc-100">
+            {t.sections.skillsTitle}
+          </h2>
+          <span className="font-mono text-xs text-zinc-500">
+            {t.sections.hardSkillsTitle}
+          </span>
         </div>
+
+        <GlassCard>
+          <div className="divide-y divide-white/10">
+            {groups.map((group) => (
+              <div
+                key={group.category}
+                className="grid gap-3 px-5 py-4 sm:grid-cols-[190px_1fr] sm:items-center sm:gap-5"
+              >
+                <p className="text-xs font-medium text-zinc-400">
+                  {group.category}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {group.items.map((skill) => {
+                    const visual = getSkillVisual(skill);
+                    return (
+                      <button
+                        key={skill}
+                        type="button"
+                        onClick={(e) => spawnSkillBurst(skill, e)}
+                        className="inline-flex touch-manipulation cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.06] px-2.5 py-1.5 text-xs font-medium text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] transition-colors hover:border-emerald-400/50 hover:bg-white/[0.12] hover:text-white active:scale-95"
+                      >
+                        {visual.renderIcon("h-3.5 w-3.5 shrink-0")}
+                        <span>{skill}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+          </div>
+        </GlassCard>
       </div>
 
       {particles.length > 0 &&

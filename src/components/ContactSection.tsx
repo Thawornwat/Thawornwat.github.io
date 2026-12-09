@@ -3,52 +3,17 @@
 import type { ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Check, Copy, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
+import { GlassCard } from "@/components/GlassCard";
 import { useLanguage } from "@/context/LanguageContext";
-import { SectionCard } from "@/components/SectionCard";
 
-function GitHubIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
-      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.01-.02-1.98-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-    </svg>
-  );
-}
-
-function InstagramIcon() {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className="h-5 w-5"
-      aria-hidden="true"
-    >
-      <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-    </svg>
-  );
-}
-
-function FacebookIcon() {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-5 w-5" aria-hidden="true">
-      <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.87.24-1.46 1.5-1.46H16.7V5a22.5 22.5 0 0 0-2.46-.13c-2.44 0-4.11 1.49-4.11 4.22V11H7.4v3h2.73v8h3.37Z" />
-    </svg>
-  );
-}
-
-interface ContactCardItem {
+interface ContactRowItem {
   label: string;
   value: string;
   href: string;
   external?: boolean;
   copyable?: boolean;
-  icon: ReactNode;
+  icon?: ReactNode;
 }
 
 export function ContactSection() {
@@ -74,79 +39,80 @@ export function ContactSection() {
         setToastMessage(null);
       }, 2200);
     } catch {
-      // Clipboard may be unavailable in restricted contexts
+      // Clipboard unavailable in restricted contexts
     }
   }
 
-  const contactItems: ContactCardItem[] = [
+  const contactItems: ContactRowItem[] = [
     {
       label: t.contactLabels.email,
       value: profile.contact.email,
       href: `mailto:${profile.contact.email}`,
       copyable: true,
-      icon: <Mail className="h-5 w-5" />,
+      icon: <Mail className="h-4 w-4" />,
     },
     {
       label: t.contactLabels.phone,
       value: profile.contact.phone,
       href: `tel:${profile.contact.phone}`,
       copyable: true,
-      icon: <Phone className="h-5 w-5" />,
+      icon: <Phone className="h-4 w-4" />,
     },
     {
       label: "GitHub",
       value: profile.contact.githubLabel,
       href: profile.contact.githubUrl,
       external: true,
-      icon: <GitHubIcon />,
     },
     {
       label: "Instagram",
       value: profile.contact.instagramHandle,
       href: profile.contact.instagramUrl,
       external: true,
-      icon: <InstagramIcon />,
     },
     {
       label: "Facebook",
       value: profile.contact.facebookLabel,
       href: profile.contact.facebookUrl,
       external: true,
-      icon: <FacebookIcon />,
     },
   ];
 
   return (
     <>
-      <SectionCard
-        id="contact"
-        title={t.sections.contactTitle}
-        subtitle="Contact"
-        icon={<Mail className="h-5 w-5" />}
-      >
-        <div className="grid gap-3 sm:grid-cols-2">
+      <section id="contact" className="scroll-mt-20 space-y-5">
+        <div className="flex items-baseline justify-between border-b border-white/10 pb-3">
+          <h2 className="text-sm font-semibold tracking-wide text-zinc-100">
+            {t.sections.contactTitle}
+          </h2>
+          <span className="font-mono text-xs text-zinc-500">Direct</span>
+        </div>
+
+        <GlassCard>
+          <div className="divide-y divide-white/10">
           {contactItems.map((item) => {
             const isCopied = copiedKey === item.label;
             return (
               <div
                 key={item.label}
-                className="flex items-center justify-between gap-2 rounded-xl border border-zinc-800 bg-zinc-950/75 p-4 transition-colors hover:border-emerald-400/50 hover:bg-emerald-500/10"
+                className="flex items-center justify-between gap-3 px-4 py-4 transition-colors hover:bg-white/[0.02] sm:gap-4 sm:px-5"
               >
                 <a
                   href={item.href}
                   target={item.external ? "_blank" : undefined}
                   rel={item.external ? "noopener noreferrer" : undefined}
-                  className="flex min-w-0 flex-1 items-center gap-3"
+                  className="group flex min-w-0 flex-1 flex-col items-start gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                 >
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/30">
+                  <span className="flex items-center gap-2 text-xs font-medium text-zinc-400">
                     {item.icon}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium text-zinc-400">{item.label}</p>
-                    <p className="break-words text-sm font-semibold text-zinc-100">
-                      {item.value}
-                    </p>
-                  </div>
+                    <span>{item.label}</span>
+                  </span>
+                  <span className="flex max-w-full items-center gap-1.5 text-[13px] font-medium text-zinc-100 transition-colors group-hover:text-emerald-400 sm:text-sm">
+                    <span className="break-all sm:truncate">{item.value}</span>
+                    {item.external && (
+                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-500 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-emerald-400" />
+                    )}
+                  </span>
                 </a>
 
                 {item.copyable && (
@@ -155,20 +121,27 @@ export function ContactSection() {
                     onClick={() => handleCopy(item.label, item.value)}
                     aria-label={`${t.contactLabels.copy} ${item.label}`}
                     title={isCopied ? t.contactLabels.copied : t.contactLabels.copy}
-                    className="inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-lg border border-emerald-500/30 bg-zinc-900 px-2 py-1.5 text-xs font-medium text-emerald-300 transition-colors hover:bg-emerald-500/20"
+                    className="inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg border border-white/15 bg-white/[0.07] px-2.5 py-1.5 text-xs font-medium text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors hover:border-white/30 hover:bg-white/[0.12] hover:text-white"
                   >
                     {isCopied ? (
-                      <Check className="h-3.5 w-3.5 text-emerald-400" />
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-400" />
+                        <span className="text-emerald-400">{t.contactLabels.copied}</span>
+                      </>
                     ) : (
-                      <Copy className="h-3.5 w-3.5" />
+                      <>
+                        <Copy className="h-3.5 w-3.5" />
+                        <span>{t.contactLabels.copy}</span>
+                      </>
                     )}
                   </button>
                 )}
               </div>
             );
           })}
-        </div>
-      </SectionCard>
+          </div>
+        </GlassCard>
+      </section>
 
       {toastMessage &&
         typeof document !== "undefined" &&
@@ -176,7 +149,7 @@ export function ContactSection() {
           <div
             role="status"
             aria-live="polite"
-            className="fixed bottom-5 left-5 z-50 flex items-center gap-2 rounded-xl border border-emerald-400/50 bg-zinc-900/95 px-4 py-2.5 text-xs font-semibold text-emerald-300 shadow-xl shadow-black/60 backdrop-blur-md sm:text-sm"
+            className="fixed top-16 right-4 left-4 z-50 flex items-center gap-2 rounded-lg border border-emerald-400/40 bg-[#0F1512]/90 px-4 py-2.5 text-xs font-medium text-zinc-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_12px_32px_rgba(0,0,0,0.45)] backdrop-blur-2xl sm:top-5 sm:right-5 sm:left-auto sm:text-sm"
           >
             <Check className="h-4 w-4 text-emerald-400" />
             <span>{toastMessage}</span>

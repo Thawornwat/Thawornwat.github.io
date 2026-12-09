@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="th" className={`${notoSansThai.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-zinc-950 font-sans text-zinc-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+      <body className="min-h-screen bg-[#0A0A0B] font-sans text-zinc-200 antialiased selection:bg-emerald-500/25 selection:text-emerald-200">
         {children}
       </body>
     </html>

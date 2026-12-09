@@ -66,12 +66,10 @@ export interface ProfileData {
 
 export interface UIStrings {
   nav: {
-    introduction: string;
     goals: string;
     skills: string;
     portfolio: string;
     education: string;
-    activities: string;
     contact: string;
   };
   hero: {
@@ -80,15 +78,8 @@ export interface UIStrings {
     interestsTitle: string;
     contactCta: string;
     portfolioCta: string;
-    rolePrefix: string;
-  };
-  terminal: {
-    title: string;
-    subtitle: string;
-    placeholder: string;
-    hint: string;
-    welcome: string;
-    unknownPrefix: string;
+    zoomPhotoHint: string;
+    closePhoto: string;
   };
   sections: {
     goalsTitle: string;
@@ -158,8 +149,8 @@ export const profiles: Record<Locale, ProfileData> = {
       "Algorithms",
     ],
     goals: [
-      "มีความสามารถในการเรียนรู้เทคโนโลยีใหม่ และปรับตัวเข้ากับการเปลี่ยนแปลงของเทคโนโลยีได้ดี",
-      "มีทักษะการวิเคราะห์และแก้ไขปัญหาทางเทคนิคได้อย่างรวดเร็วและเป็นระบบ",
+      "ผมมุ่งเน้นการเรียนรู้เทคโนโลยีใหม่และปรับตัวให้ทันกับการเปลี่ยนแปลงของสายงานซอฟต์แวร์อยู่เสมอ",
+      "ให้ความสำคัญกับการวิเคราะห์และแก้ไขปัญหาทางเทคนิคอย่างรวดเร็วและเป็นระบบ ผ่านการลงมือพัฒนาเว็บและระบบฐานข้อมูลจริงอย่าง CYBERDECK",
     ],
     hardSkillGroups: [
       {
@@ -242,8 +233,8 @@ export const profiles: Record<Locale, ProfileData> = {
       "Algorithms",
     ],
     goals: [
-      "Continuously learn emerging technologies and adapt smoothly to rapid industry changes.",
-      "Analyze and resolve technical challenges quickly with a systematic engineering mindset.",
+      "I focus on learning emerging technologies quickly and adapting to rapid changes in modern software engineering.",
+      "I approach technical challenges systematically—solving problems through hands-on web and SQL database projects like CYBERDECK.",
     ],
     hardSkillGroups: [
       {
@@ -312,12 +303,10 @@ export const profiles: Record<Locale, ProfileData> = {
 export const uiStrings: Record<Locale, UIStrings> = {
   th: {
     nav: {
-      introduction: "แนะนำตัว",
-      goals: "เป้าหมาย",
+      goals: "เกี่ยวกับ & เป้าหมาย",
       skills: "ทักษะ",
       portfolio: "ผลงาน",
-      education: "การศึกษา",
-      activities: "กิจกรรม",
+      education: "การศึกษา & กิจกรรม",
       contact: "ติดต่อ",
     },
     hero: {
@@ -326,15 +315,8 @@ export const uiStrings: Record<Locale, UIStrings> = {
       interestsTitle: "ความสนใจเฉพาะทาง",
       contactCta: "ติดต่อฉัน",
       portfolioCta: "ดูผลงาน",
-      rolePrefix: "สายงาน:",
-    },
-    terminal: {
-      title: "Interactive Terminal",
-      subtitle: "กดเลือกคำสั่ง หรือพิมพ์คำสั่งแล้วกด Enter",
-      placeholder: "พิมพ์คำสั่ง เช่น whoami, skills, project, gpa, help...",
-      hint: "คำสั่งที่ใช้ได้: whoami, skills, project, gpa, contact, clear",
-      welcome: "ยินดีต้อนรับ! ลองกดคำสั่งด้านบนหรือพิมพ์ `help` เพื่อดูข้อมูลโปรไฟล์แบบเทอร์มินัล",
-      unknownPrefix: "ไม่พบคำสั่ง",
+      zoomPhotoHint: "คลิกเพื่อขยายรูปโปรไฟล์",
+      closePhoto: "ปิดรูปภาพ",
     },
     sections: {
       goalsTitle: "เป้าหมาย",
@@ -374,12 +356,10 @@ export const uiStrings: Record<Locale, UIStrings> = {
   },
   en: {
     nav: {
-      introduction: "About",
-      goals: "Goals",
+      goals: "About & Goals",
       skills: "Skills",
       portfolio: "Projects",
-      education: "Education",
-      activities: "Activities",
+      education: "Education & Activities",
       contact: "Contact",
     },
     hero: {
@@ -388,15 +368,8 @@ export const uiStrings: Record<Locale, UIStrings> = {
       interestsTitle: "Specializations",
       contactCta: "Contact Me",
       portfolioCta: "View Projects",
-      rolePrefix: "Focus:",
-    },
-    terminal: {
-      title: "Interactive Terminal",
-      subtitle: "Click a command chip or type a command and press Enter",
-      placeholder: "Type a command: whoami, skills, project, gpa, help...",
-      hint: "Available commands: whoami, skills, project, gpa, contact, clear",
-      welcome: "Welcome! Click any command above or type `help` to explore my profile.",
-      unknownPrefix: "Command not found",
+      zoomPhotoHint: "Click to enlarge profile photo",
+      closePhoto: "Close photo",
     },
     sections: {
       goalsTitle: "Goals",
