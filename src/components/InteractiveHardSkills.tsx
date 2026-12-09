@@ -3,7 +3,7 @@
 import type { CSSProperties, MouseEvent, ReactNode } from "react";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Code2, Database, Globe, Smartphone, Sparkles } from "lucide-react";
+import { Code2, Database, Globe, Smartphone } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import type { HardSkillGroup } from "@/data/profile";
 import { getSkillVisual } from "@/components/SkillLogo";
@@ -87,16 +87,10 @@ export function InteractiveHardSkills({ groups }: InteractiveHardSkillsProps) {
   return (
     <>
       <div>
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-400">
-            <Code2 className="h-4 w-4" />
-            {t.sections.hardSkillsTitle}
-          </h3>
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/25">
-            <Sparkles className="h-3 w-3" />
-            {t.sections.hardSkillsHint}
-          </span>
-        </div>
+        <h3 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-emerald-400">
+          <Code2 className="h-4 w-4" />
+          {t.sections.hardSkillsTitle}
+        </h3>
 
         <div className="grid gap-4 sm:grid-cols-2">
           {groups.map((group) => (
@@ -159,12 +153,9 @@ export function InteractiveHardSkills({ groups }: InteractiveHardSkillsProps) {
                 <div
                   key={particle.id}
                   style={style}
-                  className={`animate-skill-float fixed flex items-center gap-2 rounded-2xl border px-4 py-2.5 shadow-xl backdrop-blur-md ${visual.accentClass}`}
+                  className="animate-skill-float fixed"
                 >
-                  {visual.renderIcon("h-8 w-8")}
-                  <span className="whitespace-nowrap text-sm font-bold tracking-wide">
-                    {particle.skill}
-                  </span>
+                  {visual.renderIcon("h-12 w-12")}
                 </div>
               );
             })}

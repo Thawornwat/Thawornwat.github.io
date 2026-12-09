@@ -94,7 +94,6 @@ export interface UIStrings {
     goalsTitle: string;
     skillsTitle: string;
     hardSkillsTitle: string;
-    hardSkillsHint: string;
     softSkillsTitle: string;
     portfolioTitle: string;
     educationTitle: string;
@@ -341,7 +340,6 @@ export const uiStrings: Record<Locale, UIStrings> = {
       goalsTitle: "เป้าหมาย",
       skillsTitle: "ทักษะ",
       hardSkillsTitle: "ทักษะเชิงเทคนิค (Hard Skills)",
-      hardSkillsHint: "คลิกที่ทักษะเพื่อดูไอคอนลอย",
       softSkillsTitle: "ทักษะด้านบุคคล (Soft Skills)",
       portfolioTitle: "ผลงานที่ผ่านมา",
       educationTitle: "การศึกษา",
@@ -404,7 +402,6 @@ export const uiStrings: Record<Locale, UIStrings> = {
       goalsTitle: "Goals",
       skillsTitle: "Skills",
       hardSkillsTitle: "Technical Skills (Hard Skills)",
-      hardSkillsHint: "Click any skill to pop floating icons",
       softSkillsTitle: "Soft Skills",
       portfolioTitle: "Portfolio / Projects",
       educationTitle: "Education",
